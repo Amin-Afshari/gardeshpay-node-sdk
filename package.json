@@ -1,0 +1,59 @@
+{
+  "name": "gardeshpay-sdk",
+  "version": "0.1.2",
+  "description": "Official Node.js SDK for GardeshPay / PayGate365 Merchant API — create/verify payments, HMAC auth, webhook signature helpers. (npm name gardeshpay was already taken by an unrelated 2020 package.)",
+  "license": "MIT",
+  "author": "GardeshPay / PayGate365",
+  "keywords": [
+    "gardeshpay",
+    "paygate365",
+    "payment",
+    "iran",
+    "ipg",
+    "hmac",
+    "merchant-api",
+    "psp"
+  ],
+  "homepage": "https://github.com/Amin-Afshari/gardeshpay-node-sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Amin-Afshari/gardeshpay-node-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Amin-Afshari/gardeshpay-node-sdk/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --sourcemap",
+    "test": "node --import tsx --test test/**/*.test.ts",
+    "prepublishOnly": "npm run build && npm test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsup": "^8.4.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
